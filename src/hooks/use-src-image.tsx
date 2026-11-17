@@ -22,6 +22,11 @@ interface SrcImagesQuery {
             gatsbyImageData: IGatsbyImageData;
         };
     };
+    beyondConcrete: {
+        childImageSharp: {
+            gatsbyImageData: IGatsbyImageData;
+        };
+    };
 }
 
 export const useSrcImages = () => {
@@ -47,6 +52,11 @@ export const useSrcImages = () => {
                     gatsbyImageData(width: 1000)
                 }
             }
+            beyondConcrete: file(relativePath: { eq: "events/beyond-concrete.jpg" }) {
+                childImageSharp {
+                    gatsbyImageData(width: 1000)
+                }
+            }
         }
     `);
 
@@ -55,5 +65,6 @@ export const useSrcImages = () => {
         flexZijn: data.flexZijn.childImageSharp.gatsbyImageData,
         omarmprijs: data.omarmprijs.childImageSharp.gatsbyImageData,
         backToSchool: data.backToSchool.childImageSharp.gatsbyImageData,
+        beyondConcrete: data.beyondConcrete.childImageSharp.gatsbyImageData,
     };
 };

@@ -220,10 +220,19 @@
 
             > ul {
                 &#{$aside}-events-active > li {
-                    button {
+                    > h3 {
+                        margin-top: rem-calc(16);
+                    }
+
+                    > button,
+                    > a {
                         margin-top: rem-calc(16);
 
                         @include button(1, "full");
+                    }
+
+                    > p:not(:first-of-type) {
+                        margin-top: rem-calc(16);
                     }
                 }
 

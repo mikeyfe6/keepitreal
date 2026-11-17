@@ -8,9 +8,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { useSiteMetadata } from "../../hooks/use-site-metadata";
 
-// import { useSrcImages } from "../../hooks/use-src-image";
+import { useSrcImages } from "../../hooks/use-src-image";
 
-// import LightBox from "../utils/lightbox";
+import LightBox from "../utils/lightbox";
 // import Modal from "../utils/modal";
 // import EventForm from "../forms/eventForm";
 
@@ -23,12 +23,7 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ handleLegendClick, activeSection }) => {
     const { communication } = useSiteMetadata();
-    // const {
-    //     omarmprijs,
-    //     backToSchool,
-    //     flexZijn,
-    //     kunstEnCultuur,
-    // } = useSrcImages();
+    const { beyondConcrete } = useSrcImages();
     // const [isModalOpen, setIsModalOpen] = useState(false);
     // const [showSuccessMessage, setShowSuccessMessage] = useState(false);
     // const [countdown, setCountdown] = useState(5);
@@ -65,27 +60,41 @@ const Sidebar: React.FC<SidebarProps> = ({ handleLegendClick, activeSection }) =
     return (
         <>
             <aside className={sidebarStyles.aside}>
-                {/* <div id="events" className={sidebarStyles.asideEvents}>
+                <div id="events" className={sidebarStyles.asideEvents}>
                     <h2>Evenementen</h2>
 
                     <ul className={sidebarStyles.asideEventsActive}>
                         <li>
                             <LightBox
-                                image={backToSchool}
-                                alt="Back to School - Vrijdag 15 augustus 2025 @ De Ster, Woudrichemstraat 8 in Amsterdam"
+                                image={beyondConcrete}
+                                alt="De vijf makers van Beyond Concrete samen in de studio, omringd door hun kunstwerken."
                             />
-
-                            <button onClick={handleOpenModal} disabled>
-                                Aanmeldperiode verlopen
-                            </button>
+                            <h3>Beyond Concrete</h3>
+                            <p>
+                                Wat groeit er als jongeren de ruimte krijgen om hun verhaal te vertellen? Vier jonge
+                                makers werkten een jaar lang onder begeleiding van kunstenaar Genge aan hun artistieke
+                                ontwikkeling. In Beyond Concrete komen hun kunst en persoonlijke verhalen samen in een
+                                tentoonstelling over veerkracht, identiteit en groei.
+                            </p>
+                            <p>
+                                Een initiatief van Stichting Keep It Real. Van <b>18 november t/m 4 december 2026</b>{" "}
+                                gratis te bezoeken bij{" "}
+                                <a href="https://whatishappeninghere.com/" target="_blank" rel="noopener noreferrer">
+                                    <u>WIHH Gallery</u>
+                                </a>{" "}
+                                in Amsterdam.
+                            </p>
+                            <a href="https://beyondconcrete.nl" target="_blank" rel="noopener noreferrer">
+                                Ontdek Beyond Concrete
+                            </a>
                         </li>
                     </ul>
 
-                    <hr /> */}
+                    {/* <hr /> */}
 
-                {/* <h3>Afgelopen evenementen</h3> */}
+                    {/* <h3>Afgelopen evenementen</h3> */}
 
-                {/* <ul className={sidebarStyles.asideEventsArchive}>
+                    {/* <ul className={sidebarStyles.asideEventsArchive}>
                         <li>
                             <LightBox
                                 image={flexZijn}
@@ -98,8 +107,8 @@ const Sidebar: React.FC<SidebarProps> = ({ handleLegendClick, activeSection }) =
                                 alt="Kunst En Cultuurmarkt - Zaterdag 12 april 2025 @ Zandkasteel, Amsterdam Zuidoost"
                             />
                         </li>
-                    </ul>
-                </div> */}
+                    </ul> */}
+                </div>
 
                 <div id="podcast" className={sidebarStyles.asidePodcast}>
                     <iframe
