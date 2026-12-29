@@ -1,0 +1,24 @@
+@use "../../customs/" as *;
+
+.projects {
+    display: flex;
+    flex-direction: column;
+    gap: rem-calc(36);
+
+    @include tablet {
+        gap: rem-calc(48);
+    }
+
+    > div {
+        max-width: rem-calc(800);
+        align-self: center;
+
+        h1 {
+            margin: 0;
+        }
+
+        @include border-radius;
+        @include box-shadow(1);
+        @include main-card;
+    }
+}

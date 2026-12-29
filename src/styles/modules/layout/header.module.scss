@@ -35,12 +35,12 @@
         .desktop {
             display: none;
             flex-direction: column;
-            gap: rem-calc(28);
+            gap: rem-calc(20);
             align-items: flex-end;
 
             @include smooth-trans;
 
-            @include phablet {
+            @include tablet {
                 display: flex;
             }
 
@@ -49,6 +49,7 @@
 
                 > ul {
                     display: flex;
+                    align-items: center;
                     gap: rem-calc(16);
 
                     > li {
@@ -122,6 +123,20 @@
                 }
             }
 
+            > a[data-special] {
+                background: linear-gradient(to right, rgba($primary, 0.95), rgba($primary, 0.925));
+                color: #fff;
+                padding: rem-calc(8 20);
+                font-weight: 500;
+                font-size: rem-calc(16);
+
+                @include border-radius;
+
+                &:hover {
+                    opacity: 0.85;
+                }
+            }
+
             /* stylelint-disable-next-line no-descending-specificity */
             > ul {
                 display: flex;
@@ -152,7 +167,7 @@
                 display: block;
                 padding: rem-calc(64 0 96);
 
-                @include phablet {
+                @include tablet {
                     display: none;
                 }
             }
@@ -174,10 +189,11 @@
 
                     > a,
                     div a {
-                        font-size: rem-calc(28);
                         display: flex;
                         align-items: center;
                         gap: rem-calc(8);
+
+                        @include fluid-typing(20, 28);
 
                         &.active {
                             /* stylelint-disable-next-line no-descending-specificity */
@@ -190,6 +206,18 @@
                                 border-top: 8.5px solid $tertiary;
                                 transform: rotate(270deg);
                             }
+                        }
+                    }
+
+                    &:last-of-type {
+                        > a {
+                            background-color: $primary;
+                            color: $white;
+                            padding: rem-calc(8 12);
+
+                            @include fluid-typing(16, 24);
+
+                            @include border-radius;
                         }
                     }
                 }
@@ -281,7 +309,7 @@
                 }
 
                 @include tablet {
-                    max-width: rem-calc(150);
+                    max-width: rem-calc(175);
                 }
             }
 

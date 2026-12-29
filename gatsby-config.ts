@@ -15,7 +15,7 @@ const siteMetadata = {
 
     twitterUsername: `@keepitrealkir`,
     facebookUrl: `https://www.facebook.com/profile.php?id=61559466671196`,
-    instagramUrl: `https://www.instagram.com/keepitrealkir/`,
+    instagramUrl: `https://www.instagram.com/stichtingkeepitreal/`,
     tiktokUrl: `https://www.tiktok.com/@keepitrealkir`,
     youtubeUrl: `https://www.youtube.com/@keepitreal_de_podcast`,
     spotifyUrl: `https://open.spotify.com/show/7wDDGz0HtXhn3WPCJ3KLcO`,

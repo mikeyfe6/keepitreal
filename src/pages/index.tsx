@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 
-import type { HeadFC, PageProps } from "gatsby";
+import { Link, type HeadFC, type PageProps } from "gatsby";
 
 import { StaticImage } from "gatsby-plugin-image";
 
@@ -64,14 +64,17 @@ const IndexPage: React.FC<PageProps> = () => {
                 </div>
 
                 <div>
+                    <h1>Jongeren bereiken begint met hun wereld begrijpen.</h1>
                     <p>
-                        Welkom bij <strong>Keep It Real</strong>, een programma dat jongeren een leerervaring biedt die
-                        verder reikt dan het traditionele onderwijs. Vanuit de visie van cultureel professional Wenner
-                        Regales ontstond Keep It Real als initiatief dat jongeren stimuleert om positieve keuzes te
-                        maken en kansen te benutten. Wenner, geboren op Curaçao en deels opgegroeid in Amsterdam, weet
-                        als geen ander welke uitdagingen jongeren tegenkomen. Zijn achtergrond, ervaring en sterke
-                        netwerk vormden de basis voor de oprichting van Keep It Real.
+                        Keep It Real verbindt jongeren met scholen, gemeenten en organisaties. Met
+                        ervaringsdeskundigheid, pedagogische kennis en persoonlijke verhalen maken wij tijdens onze
+                        workshops onderwerpen bespreekbaar die voor jongeren niet altijd vanzelfsprekend zijn. Zo
+                        stimuleren we jongeren om bewust na te denken en weloverwogen keuzes te maken.
                     </p>
+                    <div data-buttons>
+                        <Link to="/workshops/">Bekijk het aanbod</Link>
+                        <Link to="/contact/">Bespreek de mogelijkheden</Link>
+                    </div>
                 </div>
 
                 <div id="anchors" className={indexStyles.indexAnchors}>
@@ -87,30 +90,6 @@ const IndexPage: React.FC<PageProps> = () => {
                                 Onze missie
                             </button>
                         </li>
-                        <li hidden>
-                            <button
-                                onClick={() => handleLegendClick("whatwedo")}
-                                className={activeSection === "whatwedo" ? indexStyles.active : ""}
-                            >
-                                Wat we doen
-                            </button>
-                        </li>
-                        <li hidden>
-                            <button
-                                onClick={() => handleLegendClick("ourteam")}
-                                className={activeSection === "ourteam" ? indexStyles.active : ""}
-                            >
-                                Teamleden
-                            </button>
-                        </li>
-                        <li hidden>
-                            <button
-                                onClick={() => handleLegendClick("impact")}
-                                className={activeSection === "impact" ? indexStyles.active : ""}
-                            >
-                                Impact en toekomst
-                            </button>
-                        </li>
                         <li>
                             <button
                                 onClick={() => handleLegendClick("podcast")}
@@ -122,14 +101,93 @@ const IndexPage: React.FC<PageProps> = () => {
                     </ul>
                 </div>
 
-                <div ref={missionRef} className={activeSection === "mission" ? indexStyles.active : ""}>
-                    <h2>Onze missie</h2>
+                <div>
+                    <h2>Onze aanpak: echt contact maakt het verschil.</h2>
                     <p>
-                        Bij Keep It Real geloven we in het belang van echte ervaringen. Geen standaardlessen, maar een
-                        dag vol inspiratie, interactie en empowerment. Onze ervaringsdeskundige teamleden delen hun
-                        levensverhalen en begeleiden workshops, waarbij thema's als veiligheid, identiteit, en sociale
-                        druk worden behandeld. Wij bieden ook trajecten op maat, werken binnen scholen en justitiële
-                        instellingen en trainen professionals.
+                        Wat speelt er écht bij jongeren? Niet alles is zichtbaar op school of binnen een instelling.
+                        Door herkenning, vertrouwen en open gesprekken ontstaat ruimte voor andere perspectieven op
+                        identiteit, veiligheid, groepsdruk en toekomst.
+                    </p>
+                </div>
+
+                <div id="route" className={indexStyles.indexRoute}>
+                    <h2>Kies de route die bij je past</h2>
+                    <hr />
+                    <ul>
+                        <li>
+                            <h3>Scholen, gemeenten & instanties</h3>{" "}
+                            <p>
+                                Ontdek onze workshops, de bijbehorende Take-overs, persoonlijke begeleiding en
+                                projecten.
+                            </p>
+                            <div data-buttons>
+                                <Link to="#!">Bekijk aanbod voor organisaties</Link>
+                            </div>
+                        </li>
+                        <li>
+                            <h3>Professionals</h3>
+                            <p>
+                                Vergroot je inzicht in straatcultuur, drillrap en de leefwereld van jongeren met onze
+                                workshops en trainingen.
+                            </p>
+                            <div data-buttons>
+                                <Link to="#!">Bekijk aanbod voor professionals</Link>
+                            </div>
+                        </li>
+                        <li>
+                            <h3>Jongeren & ouders</h3>
+                            <p>Ontdek wie we zijn en lees hoe persoonlijke begeleiding werkt.</p>
+                            <div data-buttons>
+                                <Link to="#!">Meer over persoonlijke begeleiding</Link>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="whatwedo" className={indexStyles.indexWhatWeDo}>
+                    <h2>Wat we doen</h2>
+                    <hr />
+                    <ul>
+                        <li>
+                            <h3>Workshops</h3>
+                            <p>
+                                Interactieve sessies rond identiteit, weerbaarheid, keuzes en sociale druk. KIR
+                                Take-overs zijn onderdeel van het workshopaanbod.
+                            </p>
+                        </li>
+                        <li>
+                            <h3>Persoonlijke begeleiding</h3>
+                            <p>
+                                Individuele ondersteuning voor jongeren die extra aandacht en begeleiding nodig hebben.
+                            </p>
+                        </li>
+                        <li>
+                            <h3>Workshops & trainingen voor professionals</h3>
+                            <p>
+                                Praktische kennis en perspectieven om jongeren beter te begrijpen, signalen te herkennen
+                                en aan te sluiten op hun leefwereld.
+                            </p>
+                        </li>
+                        <li>
+                            <h3>Projecten & initiatieven</h3>
+                            <p>
+                                Creatieve projecten en samenwerkingen, onder andere in onderwijs en justitiële
+                                instellingen.
+                            </p>
+                        </li>
+                    </ul>
+                    <div data-buttons>
+                        <Link to="/workshops/">Bekijk het volledige aanbod</Link>
+                        <Link to="/persoonlijke-begeleiding/">Aanmelden persoonlijke begeleiding</Link>
+                    </div>
+                </div>
+
+                <div>
+                    <h2>Waarom Keep It Real?</h2>
+                    <p>
+                        Wij praten niet alleen over jongeren, maar vooral mét jongeren. Onze ervaringsdeskundigen en
+                        professionals combineren eigen ervaringen met kennis uit de praktijk. Zo ontstaat vertrouwen en
+                        brengen we jongeren, scholen en organisaties dichter bij elkaar.
                     </p>
                 </div>
 
@@ -148,85 +206,64 @@ const IndexPage: React.FC<PageProps> = () => {
                     </div>
                 </div> */}
 
-                <div ref={whatwedoRef} className={activeSection === "whatwedo" ? indexStyles.active : ""} hidden>
-                    <h2>Wat we doen</h2>
-                    <ol>
-                        <li>
-                            <h3>KIR Take-overs</h3>
-                            <p>
-                                Een dag waarop onze teamleden de reguliere lessen overnemen. Door middel van kunst,
-                                muziek, sport en persoonlijke verhalen inspireren we jongeren om positieve keuzes te
-                                maken.
-                            </p>
-                        </li>
-                        <li>
-                            <h3>KIR Workshops</h3>
-                            <p>
-                                Diepgaande sessies waarin jongeren hun creativiteit kunnen uiten en thema's kunnen
-                                verkennen zoals verleidingen, identiteit, en online veiligheid. Van therapeutische
-                                tekenlessen tot muziekproductie-workshops, we bieden een breed scala aan mogelijkheden.
-                            </p>
-
-                            <Cta />
-                        </li>
-                        <li>
-                            <h3>1-op-1 Coaching</h3>
-                            <p>
-                                Specifieke ondersteuning voor leerlingen die dat nodig hebben, om hen te helpen bij het
-                                nemen van de regie over hun leven.
-                            </p>
-                        </li>
-                    </ol>
-
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/v8i5Z0x0rwc?si=BStmnNjZ-vZQPNBV"
-                        title="Amsterdammer van het Jaar: Wenner Regales"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        loading="lazy"
-                        className="youtube w-margin"
-                    />
-                </div>
-
-                <div ref={ourteamRef} className={activeSection === "ourteam" ? indexStyles.active : ""} hidden>
-                    <h2>Teamleden</h2>
-                    <p>
-                        Ons diverse team van ervaringsdeskundigen deelt een passie voor het begeleiden van jongeren. Van
-                        voormalige straatlegendes tot ervaren jongerenwerkers, elk teamlid brengt unieke kennis en
-                        expertise.
-                    </p>
-                </div>
-
-                <div ref={impactRef} className={activeSection === "impact" ? indexStyles.active : ""} hidden>
-                    <h2>Impact en toekomst</h2>
-                    <p>
-                        Keep It Real streeft naar een blijvende impact. We werken samen met scholen en andere partners
-                        om ons programma te integreren in het curriculum en de bredere gemeenschap. Onze ambities reiken
-                        verder dan alleen workshops; we willen een cultuur van empowerment creëren die jongeren helpt om
-                        hun volledige potentieel te bereiken.
-                    </p>
-                </div>
-
                 <div
                     ref={podcastRef}
                     className={`${indexStyles.indexPodcastDesktop} ${activeSection === "podcast" ? indexStyles.active : ""}`}
                 >
-                    <h2>Beluister onze podcast</h2>
+                    <h2>Keep It Real Podcast: echte gesprekken, echte verhalen</h2>
                     <p>
-                        Wil je meer horen over de verhalen achter Keep It Real en de inspirerende mensen die deel
-                        uitmaken van ons team? Luister dan naar onze podcast! Hier delen we persoonlijke ervaringen,
-                        succesverhalen en diepgaande gesprekken over onderwerpen die jongeren aan het hart gaan.
+                        Ook buiten het klaslokaal is er ruimte voor belangrijke gesprekken. In de{" "}
+                        <strong>Keep It Real Podcast</strong> delen gasten persoonlijke verhalen en perspectieven op
+                        onderwerpen die jongeren en hun omgeving raken.
                     </p>
 
                     <a href={spotifyUrl} target="_blank" rel="noopener noreferrer">
                         <FontAwesomeIcon icon={["fab", "spotify"]} size="2x" />
-                        Volg / Luister ons op Spotify
+                        Beluister de podcast
                     </a>
+                </div>
 
+                <div>
+                    <h2>Projecten uit de praktijk</h2>
                     <p>
-                        Abonneer je op onze podcast via jouw favoriete platform en blijf op de hoogte van de laatste
-                        afleveringen. <strong>Keep It Real</strong> en luister mee!
+                        Naast workshops en begeleiding werkt Keep It Real aan projecten waarin creativiteit, ervaring en
+                        maatschappelijke betrokkenheid samenkomen. Van kunstprojecten tot activiteiten binnen
+                        instellingen.
                     </p>
+                    <div data-buttons="true">
+                        <Link to="/projecten/">Ontdek onze projecten</Link>
+                    </div>
+                </div>
+
+                <div>
+                    <h2>Impact die zichtbaar wordt</h2>
+                    <p>
+                        De waarde van Keep It Real zit in de verbindingen die ontstaan en wat deelnemers en partners
+                        daarvan meenemen. Hier laten we straks concrete ervaringen, projecten en resultaten zien.
+                    </p>
+                </div>
+
+                <div>
+                    <h2>De mensen achter Keep It Real</h2>
+                    <p>
+                        Verschillende achtergronden, gedeelde betrokkenheid. Maak kennis met de mensen die hun kennis,
+                        ervaring en verhalen inzetten om jongeren verder te helpen.
+                    </p>
+                    <div data-buttons="true">
+                        <Link to="/over-ons/">Ontmoet het team</Link>
+                    </div>
+                </div>
+
+                <div>
+                    <h2>Samen iets betekenen voor jongeren?</h2>
+                    <p>
+                        Zoek je voor jouw school, gemeente of organisatie een aanpak die aansluit bij jongeren? Of wil
+                        je professionals versterken met kennis en inzicht in thema’s als straatcultuur, drillrap en de
+                        leefwereld van jongeren? Vertel ons wat er speelt. We denken graag met je mee.
+                    </p>
+                    <div data-buttons="true">
+                        <Link to="/contact/">Bespreek de mogelijkheden</Link>
+                    </div>
                 </div>
 
                 <div className={indexStyles.indexPartners}>

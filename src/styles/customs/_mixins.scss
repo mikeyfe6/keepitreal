@@ -166,8 +166,8 @@
 
         @at-root {
             #{&}:hover {
-                background-color: rgba($secondary, 0.025);
-                border-color: rgba($secondary, 0.825);
+                background-color: rgba($bdcolor, 0.025);
+                border-color: rgba($bdcolor, 0.825);
             }
         }
     } @else if $type == 5 {
@@ -180,17 +180,15 @@
 
         @at-root {
             #{&}:hover {
-                background-color: rgba($tertiary, 0.025);
-                border-color: rgba($tertiary, 0.825);
+                background-color: rgba($bdcolor, 0.025);
+                border-color: rgba($bdcolor, 0.825);
             }
         }
     }
 
-    @at-root {
-        #{&}:disabled {
-            opacity: 0.5;
-            pointer-events: none;
-        }
+    &:disabled {
+        opacity: 0.5;
+        pointer-events: none;
     }
 }
 

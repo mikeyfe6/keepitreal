@@ -98,18 +98,18 @@ main {
     li {
         letter-spacing: 0.125px;
 
-        &:not(#workshops p, #workshops span, #workshops li, #media li, #anchors li) {
+        &:not(#workshops p, #workshops span, #workshops li, #media li, #anchors li, #route li, #whatwedo li) {
             max-width: 70ch;
         }
     }
 
     ul {
-        &:not(#events ul, #media ul, #anchors ul) {
+        &:not(#events ul, #media ul, #anchors ul, #route ul, #whatwedo ul) {
             list-style-type: disc;
         }
 
         li {
-            &:not(#workshops > ul > li, #cta li, #events li, #media li, #anchors li) {
+            &:not(#workshops > ul > li, #cta li, #events li, #media li, #anchors li, #route li, #whatwedo li) {
                 margin-inline-start: rem-calc(16);
                 padding-left: rem-calc(8);
             }

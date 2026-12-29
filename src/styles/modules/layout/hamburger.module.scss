@@ -9,7 +9,7 @@
 
     @include border-radius;
 
-    @include phablet {
+    @include tablet {
         display: none;
     }
 

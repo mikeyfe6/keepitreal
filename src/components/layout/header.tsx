@@ -81,21 +81,6 @@ const Header: React.FC = () => {
                                     Workshops
                                 </Link>
                                 <ul className={headerStyles.dropdownMenu}>
-                                    {/* <li>
-                                        <Link to="/workshops/#codeswitching">Code Switching</Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/workshops/#teambuilding">Team Building X Genge Art</Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/workshops/#kenjezelf">Ken Jezelf</Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/workshops/#straatcodes">Straatcodes</Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/workshops/#tussen-de-straat-en-ik">Tussen de straat en ik </Link>
-                                    </li> */}
                                     <li>
                                         <Link to="/workshops/aanbod-scholen/">Aanbod voor scholen</Link>
                                     </li>
@@ -104,25 +89,6 @@ const Header: React.FC = () => {
                                     </li>
                                 </ul>
                             </li>
-                            {/* <li className={headerStyles.dropdown}>
-                                <Link to="/#!" activeClassName={headerStyles.active} onClick={toggleOffers}>
-                                    Aanbod
-                                </Link>
-                                <ul className={headerStyles.dropdownMenu}>
-                                    <li>
-                                        <Link to="/#!">Workshops jongeren</Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/#!">Trainingen professionals</Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/#!">Persoonlijke begeleiding</Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/#!">Op maat trajecten</Link>
-                                    </li>
-                                </ul>
-                            </li> */}
                             <li>
                                 <Link to="/over-ons/" activeClassName={headerStyles.active}>
                                     Over ons
@@ -138,8 +104,17 @@ const Header: React.FC = () => {
                                     Contact
                                 </Link>
                             </li>
+                            <li>
+                                <Link to="/projecten/" activeClassName={headerStyles.active}>
+                                    Projecten
+                                </Link>
+                            </li>
                         </ul>
                     </nav>
+
+                    <Link to="/persoonlijke-begeleiding/" activeClassName={headerStyles.active} data-special>
+                        Aanmelden persoonlijke begeleiding
+                    </Link>
 
                     <ul>
                         <li>
@@ -200,31 +175,6 @@ const Header: React.FC = () => {
                             </div>
                             {isWorkshopsOpen && (
                                 <ul className={headerStyles.mobileSubmenu}>
-                                    {/* <li>
-                                        <Link to="/workshops/#codeswitching" onClick={closeMobileMenu}>
-                                            Code Switching
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/workshops/#teambuilding" onClick={closeMobileMenu}>
-                                            Team Building X Genge Art
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/workshops/#kenjezelf" onClick={closeMobileMenu}>
-                                            Ken Jezelf
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/workshops/#straatcodes" onClick={closeMobileMenu}>
-                                            Straatcodes
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/workshops/#tussen-de-straat-en-ik" onClick={closeMobileMenu}>
-                                            Tussen de straat en ik
-                                        </Link>
-                                    </li> */}
                                     <li>
                                         <Link to="/workshops/aanbod-scholen/" onClick={closeMobileMenu}>
                                             Aanbod voor scholen
@@ -238,47 +188,6 @@ const Header: React.FC = () => {
                                 </ul>
                             )}
                         </li>
-                        {/* <li className={headerStyles.mobileDropdown}>
-                            <div className={headerStyles.mobileDropdownToggle}>
-                                <Link to="/#!" activeClassName={headerStyles.active}>
-                                    Aanbod
-                                </Link>
-                                <button
-                                    onClick={toggleOffers}
-                                    aria-label="Open aanbod submenu"
-                                    aria-expanded={isOffersOpen}
-                                    className={`${headerStyles.mobileChevron} ${
-                                        isOffersOpen ? headerStyles.mobileChevronOpen : ""
-                                    }`}
-                                >
-                                    <FontAwesomeIcon icon={"chevron-down"} />
-                                </button>
-                            </div>
-                            {isOffersOpen && (
-                                <ul className={headerStyles.mobileSubmenu}>
-                                    <li>
-                                        <Link to="/#!" onClick={closeMobileMenu}>
-                                            Workshops jongeren
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/#!" onClick={closeMobileMenu}>
-                                            Trainingen professionals
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/#!" onClick={closeMobileMenu}>
-                                            Persoonlijke begeleiding
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/#!" onClick={closeMobileMenu}>
-                                            Op maat trajecten
-                                        </Link>
-                                    </li>
-                                </ul>
-                            )}
-                        </li> */}
                         <li>
                             <Link to="/over-ons/" activeClassName={headerStyles.active}>
                                 Over Ons
@@ -290,8 +199,18 @@ const Header: React.FC = () => {
                             </Link>
                         </li> */}
                         <li>
+                            <Link to="/projecten/" activeClassName={headerStyles.active}>
+                                Projecten
+                            </Link>
+                        </li>
+                        <li>
                             <Link to="/contact/" activeClassName={headerStyles.active}>
                                 Contact
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to="/persoonlijke-begeleiding/" activeClassName={headerStyles.active}>
+                                Aanmelden persoonlijke begeleiding
                             </Link>
                         </li>
 

@@ -10,6 +10,18 @@
     > div {
         &:not(&#{$index}-podcast-mobile, &#{$index}-anchors) {
             @include main-card;
+
+            h1 {
+                @include fluid-typing(22, 24);
+            }
+
+            h2 {
+                @include fluid-typing(21, 23);
+            }
+
+            h3 {
+                @include fluid-typing(17, 18);
+            }
         }
 
         &#{$index}-anchors {
@@ -100,7 +112,7 @@
                     align-items: center;
                     justify-content: center;
                     padding: rem-calc(12 24);
-                    margin: rem-calc(24 0);
+                    margin-top: rem-calc(24);
                     width: 100%;
                     font-weight: 700;
                     color: $white;
@@ -112,6 +124,93 @@
                     &:hover,
                     &:focus-visible {
                         background: linear-gradient(to left, rgba($tertiary, 100%), rgba($secondary, 90%));
+                    }
+                }
+            }
+        }
+
+        &#{$index}-route {
+            > ul {
+                display: flex;
+                gap: rem-calc(20);
+                flex-direction: column;
+
+                @include laptop {
+                    flex-direction: row;
+                }
+
+                li {
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+                    position: relative;
+                    background-color: $smoke;
+                    padding: rem-calc(16);
+
+                    @include border-radius;
+
+                    @include laptop {
+                        &:not(:last-child)::after {
+                            content: "";
+                            position: absolute;
+                            top: 0;
+                            bottom: 0;
+                            right: -10px; // Half of the 20px gap
+                            width: 1px;
+                            background-color: $smoke;
+                        }
+                    }
+
+                    p {
+                        margin-bottom: auto;
+
+                        @include fluid-typing(15, 17);
+                    }
+
+                    a {
+                        margin-top: auto;
+                        padding: rem-calc(10 12);
+
+                        @include fluid-typing(15, 14);
+                    }
+                }
+            }
+        }
+
+        &#{$index}-what-we-do {
+            > ul {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: rem-calc(20);
+
+                @include laptop {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+
+                li {
+                    display: flex;
+                    flex-direction: column;
+                    background-color: $smoke;
+                    overflow: hidden;
+
+                    @include border-radius;
+
+                    h3 {
+                        background: rgba($grey-trans, 0.125);
+                        padding: rem-calc(16);
+
+                        @include fluid-typing(15, 17);
+
+                        @include laptop {
+                            min-height: rem-calc(80);
+                        }
+                    }
+
+                    p {
+                        margin-bottom: rem-calc(28);
+                        padding: rem-calc(0 16);
+
+                        @include fluid-typing(15, 17);
                     }
                 }
             }
@@ -174,7 +273,25 @@
         }
 
         > hr {
-            @include hr($color: rgba($secondary, 0.5));
+            @include hr($color: rgba($grey-trans, 0.25));
+        }
+
+        [data-buttons] {
+            display: flex;
+            gap: rem-calc(16);
+            margin-top: rem-calc(28);
+            flex-direction: column;
+
+            @include laptop {
+                flex-direction: row;
+            }
+
+            button,
+            a {
+                @include button(5, "full", $white, $bdcolor: rgba($secondary, 0.5));
+
+                @include fluid-typing(15, 16);
+            }
         }
     }
 
