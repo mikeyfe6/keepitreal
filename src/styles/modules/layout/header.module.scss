@@ -124,7 +124,7 @@
             }
 
             > a[data-special] {
-                background: linear-gradient(to right, rgba($secondary, 1), rgba($primary, 0.9)); //
+                background: linear-gradient(to right, rgba($secondary, 1), rgba($primary, 0.9));
                 color: #fff;
                 padding: rem-calc(8 20);
                 font-weight: 500;
@@ -211,9 +211,11 @@
 
                     &:last-of-type {
                         > a {
-                            background-color: $primary;
+                            background: linear-gradient(to right, rgba($secondary, 1), rgba($primary, 0.9));
                             color: $white;
-                            padding: rem-calc(8 12);
+                            padding: rem-calc(8 16);
+                            font-weight: 500;
+                            font-size: rem-calc(16);
 
                             @include fluid-typing(15, 24);
 

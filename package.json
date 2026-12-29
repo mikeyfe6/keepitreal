@@ -48,7 +48,7 @@
     "react-dom": "19",
     "resend": "6.51.2",
     "sass": "1",
-    "sharp": "0.35.6"
+    "sharp": "0.32.6"
   },
   "devDependencies": {
     "@babel/core": "^8.1.9",
