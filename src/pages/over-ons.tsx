@@ -283,7 +283,7 @@ const AboutUsPage: React.FC<PageProps> = () => {
                     />
                 </div>
 
-                <div>
+                <div id="team">
                     <h2>Teamleden</h2>
                     <div>
                         <div>

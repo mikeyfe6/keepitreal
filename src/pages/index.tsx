@@ -250,7 +250,7 @@ const IndexPage: React.FC<PageProps> = () => {
                         ervaring en verhalen inzetten om jongeren verder te helpen.
                     </p>
                     <div data-buttons="true">
-                        <Link to="/over-ons/">Ontmoet het team</Link>
+                        <Link to="/over-ons/#team">Ontmoet het team</Link>
                     </div>
                 </div>
 
