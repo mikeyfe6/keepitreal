@@ -20,11 +20,18 @@ const IndexPage: React.FC<PageProps> = () => {
 
     const [activeSection, setActiveSection] = useState<string>("");
 
-    const missionRef = useRef<HTMLDivElement>(null!);
+    const introRef = useRef<HTMLDivElement>(null!);
+    const approachRef = useRef<HTMLDivElement>(null!);
+    const routeRef = useRef<HTMLDivElement>(null!);
     const whatwedoRef = useRef<HTMLDivElement>(null!);
-    const ourteamRef = useRef<HTMLDivElement>(null!);
-    const impactRef = useRef<HTMLDivElement>(null!);
+    const whyKeepItRealRef = useRef<HTMLDivElement>(null!);
     const podcastRef = useRef<HTMLDivElement>(null!);
+    const projectsRef = useRef<HTMLDivElement>(null!);
+    const impactRef = useRef<HTMLDivElement>(null!);
+    const ourteamRef = useRef<HTMLDivElement>(null!);
+    const contactRef = useRef<HTMLDivElement>(null!);
+    const desktopPartnersRef = useRef<HTMLDivElement>(null!);
+    const mobilePartnersRef = useRef<HTMLDivElement>(null!);
 
     const handleScroll = (ref: React.RefObject<HTMLDivElement>) => {
         if (ref.current) {
@@ -39,11 +46,17 @@ const IndexPage: React.FC<PageProps> = () => {
     const handleLegendClick = (sectionId: string) => {
         setActiveSection(sectionId);
         const sections: Record<string, React.RefObject<HTMLDivElement>> = {
-            mission: missionRef,
+            intro: introRef,
+            approach: approachRef,
+            route: routeRef,
             whatwedo: whatwedoRef,
-            ourteam: ourteamRef,
-            impact: impactRef,
+            whykeepitreal: whyKeepItRealRef,
             podcast: podcastRef,
+            projects: projectsRef,
+            impact: impactRef,
+            ourteam: ourteamRef,
+            contact: contactRef,
+            partners: window.matchMedia("(min-width: 52em)").matches ? desktopPartnersRef : mobilePartnersRef,
         };
         if (sections[sectionId]?.current) {
             handleScroll(sections[sectionId]);
@@ -51,7 +64,11 @@ const IndexPage: React.FC<PageProps> = () => {
     };
 
     return (
-        <Layout handleLegendClick={handleLegendClick} activeSection={activeSection}>
+        <Layout
+            handleLegendClick={handleLegendClick}
+            activeSection={activeSection}
+            mobilePartnersRef={mobilePartnersRef}
+        >
             <div className={indexStyles.index}>
                 <div className={indexStyles.indexPodcastMobile}>
                     <iframe
@@ -63,7 +80,11 @@ const IndexPage: React.FC<PageProps> = () => {
                     />
                 </div>
 
-                <div>
+                <div
+                    id="intro"
+                    ref={introRef}
+                    className={activeSection === "intro" ? indexStyles.active : ""}
+                >
                     <h1>Jongeren bereiken begint met hun wereld begrijpen.</h1>
                     <p>
                         Keep It Real verbindt jongeren met scholen, gemeenten en organisaties. Met
@@ -84,10 +105,42 @@ const IndexPage: React.FC<PageProps> = () => {
                     <ul>
                         <li>
                             <button
-                                onClick={() => handleLegendClick("mission")}
-                                className={activeSection === "mission" ? indexStyles.active : ""}
+                                onClick={() => handleLegendClick("intro")}
+                                className={activeSection === "intro" ? indexStyles.active : ""}
                             >
-                                Onze missie
+                                Intro
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("approach")}
+                                className={activeSection === "approach" ? indexStyles.active : ""}
+                            >
+                                Onze aanpak: echt contact maakt het verschil.
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("route")}
+                                className={activeSection === "route" ? indexStyles.active : ""}
+                            >
+                                Kies de route die bij je past
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("whatwedo")}
+                                className={activeSection === "whatwedo" ? indexStyles.active : ""}
+                            >
+                                Wat we doen
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("whykeepitreal")}
+                                className={activeSection === "whykeepitreal" ? indexStyles.active : ""}
+                            >
+                                Waarom Keep It Real?
                             </button>
                         </li>
                         <li>
@@ -98,10 +151,54 @@ const IndexPage: React.FC<PageProps> = () => {
                                 Beluister onze podcast
                             </button>
                         </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("projects")}
+                                className={activeSection === "projects" ? indexStyles.active : ""}
+                            >
+                                Projecten uit de praktijk
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("impact")}
+                                className={activeSection === "impact" ? indexStyles.active : ""}
+                            >
+                                Impact die zichtbaar wordt
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("ourteam")}
+                                className={activeSection === "ourteam" ? indexStyles.active : ""}
+                            >
+                                De mensen achter Keep It Real
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("contact")}
+                                className={activeSection === "contact" ? indexStyles.active : ""}
+                            >
+                                Samen iets betekenen voor jongeren?
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("partners")}
+                                className={activeSection === "partners" ? indexStyles.active : ""}
+                            >
+                                Onze partners
+                            </button>
+                        </li>
                     </ul>
                 </div>
 
-                <div>
+                <div
+                    id="approach"
+                    ref={approachRef}
+                    className={activeSection === "approach" ? indexStyles.active : ""}
+                >
                     <h2>Onze aanpak: echt contact maakt het verschil.</h2>
                     <p>
                         Wat speelt er écht bij jongeren? Niet alles is zichtbaar op school of binnen een instelling.
@@ -110,7 +207,11 @@ const IndexPage: React.FC<PageProps> = () => {
                     </p>
                 </div>
 
-                <div id="route" className={indexStyles.indexRoute}>
+                <div
+                    id="route"
+                    ref={routeRef}
+                    className={`${indexStyles.indexRoute} ${activeSection === "route" ? indexStyles.active : ""}`}
+                >
                     <h2>Kies de route die bij je past</h2>
                     <hr />
                     <ul>
@@ -144,7 +245,11 @@ const IndexPage: React.FC<PageProps> = () => {
                     </ul>
                 </div>
 
-                <div id="whatwedo" className={indexStyles.indexWhatWeDo}>
+                <div
+                    id="whatwedo"
+                    ref={whatwedoRef}
+                    className={`${indexStyles.indexWhatWeDo} ${activeSection === "whatwedo" ? indexStyles.active : ""}`}
+                >
                     <h2>Wat we doen</h2>
                     <hr />
                     <ul>
@@ -182,7 +287,11 @@ const IndexPage: React.FC<PageProps> = () => {
                     </div>
                 </div>
 
-                <div>
+                <div
+                    id="whykeepitreal"
+                    ref={whyKeepItRealRef}
+                    className={activeSection === "whykeepitreal" ? indexStyles.active : ""}
+                >
                     <h2>Waarom Keep It Real?</h2>
                     <p>
                         Wij praten niet alleen over jongeren, maar vooral mét jongeren. Onze ervaringsdeskundigen en
@@ -207,6 +316,7 @@ const IndexPage: React.FC<PageProps> = () => {
                 </div> */}
 
                 <div
+                    id="podcast-section"
                     ref={podcastRef}
                     className={`${indexStyles.indexPodcastDesktop} ${activeSection === "podcast" ? indexStyles.active : ""}`}
                 >
@@ -223,7 +333,11 @@ const IndexPage: React.FC<PageProps> = () => {
                     </a>
                 </div>
 
-                <div>
+                <div
+                    id="projects"
+                    ref={projectsRef}
+                    className={activeSection === "projects" ? indexStyles.active : ""}
+                >
                     <h2>Projecten uit de praktijk</h2>
                     <p>
                         Naast workshops en begeleiding werkt Keep It Real aan projecten waarin creativiteit, ervaring en
@@ -235,7 +349,11 @@ const IndexPage: React.FC<PageProps> = () => {
                     </div>
                 </div>
 
-                <div>
+                <div
+                    id="impact"
+                    ref={impactRef}
+                    className={activeSection === "impact" ? indexStyles.active : ""}
+                >
                     <h2>Impact die zichtbaar wordt</h2>
                     <p>
                         De waarde van Keep It Real zit in de verbindingen die ontstaan en wat deelnemers en partners
@@ -243,7 +361,11 @@ const IndexPage: React.FC<PageProps> = () => {
                     </p>
                 </div>
 
-                <div>
+                <div
+                    id="team"
+                    ref={ourteamRef}
+                    className={activeSection === "ourteam" ? indexStyles.active : ""}
+                >
                     <h2>De mensen achter Keep It Real</h2>
                     <p>
                         Verschillende achtergronden, gedeelde betrokkenheid. Maak kennis met de mensen die hun kennis,
@@ -254,7 +376,11 @@ const IndexPage: React.FC<PageProps> = () => {
                     </div>
                 </div>
 
-                <div>
+                <div
+                    id="contact"
+                    ref={contactRef}
+                    className={activeSection === "contact" ? indexStyles.active : ""}
+                >
                     <h2>Samen iets betekenen voor jongeren?</h2>
                     <p>
                         Zoek je voor jouw school, gemeente of organisatie een aanpak die aansluit bij jongeren? Of wil
@@ -266,7 +392,11 @@ const IndexPage: React.FC<PageProps> = () => {
                     </div>
                 </div>
 
-                <div className={indexStyles.indexPartners}>
+                <div
+                    id="partners"
+                    ref={desktopPartnersRef}
+                    className={`${indexStyles.indexPartners} ${activeSection === "partners" ? indexStyles.active : ""}`}
+                >
                     <h2>Onze partners</h2>
                     <hr />
                     <div>

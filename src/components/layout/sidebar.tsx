@@ -19,9 +19,10 @@ import * as sidebarStyles from "../../styles/modules/layout/sidebar.module.scss"
 interface SidebarProps {
     handleLegendClick: (sectionId: string) => void;
     activeSection: string;
+    mobilePartnersRef?: React.RefObject<HTMLDivElement>;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ handleLegendClick, activeSection }) => {
+const Sidebar: React.FC<SidebarProps> = ({ handleLegendClick, activeSection, mobilePartnersRef }) => {
     const { communication } = useSiteMetadata();
     const { beyondConcrete } = useSrcImages();
     // const [isModalOpen, setIsModalOpen] = useState(false);
@@ -122,50 +123,47 @@ const Sidebar: React.FC<SidebarProps> = ({ handleLegendClick, activeSection }) =
 
                 <div id="legend" className={sidebarStyles.asideLegend}>
                     <h2>
-                        KIR <span>:</span>
+                        KiR <span>:</span>
                     </h2>
                     <ul>
                         <li>
                             <button
-                                onClick={() => handleLegendClick("mission")}
-                                className={activeSection === "mission" ? sidebarStyles.active : ""}
+                                onClick={() => handleLegendClick("intro")}
+                                className={activeSection === "intro" ? sidebarStyles.active : ""}
                             >
-                                Onze missie
+                                Keep It Real
                             </button>
                         </li>
-                        <li hidden>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("approach")}
+                                className={activeSection === "approach" ? sidebarStyles.active : ""}
+                            >
+                                Onze aanpak
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("route")}
+                                className={activeSection === "route" ? sidebarStyles.active : ""}
+                            >
+                                Kies de route die bij je past
+                            </button>
+                        </li>
+                        <li>
                             <button
                                 onClick={() => handleLegendClick("whatwedo")}
                                 className={activeSection === "whatwedo" ? sidebarStyles.active : ""}
                             >
-                                <u>Wat We Doen</u>
-                            </button>
-                            <ul>
-                                <li>
-                                    <p>KIR Take-overs</p>
-                                </li>
-                                <li>
-                                    <p>KIR Workshops</p>
-                                </li>
-                                <li>
-                                    <p>1-op-1 Coaching</p>
-                                </li>
-                            </ul>
-                        </li>
-                        <li hidden>
-                            <button
-                                onClick={() => handleLegendClick("ourteam")}
-                                className={activeSection === "ourteam" ? sidebarStyles.active : ""}
-                            >
-                                Teamleden
+                                Wat we doen
                             </button>
                         </li>
-                        <li hidden>
+                        <li>
                             <button
-                                onClick={() => handleLegendClick("impact")}
-                                className={activeSection === "impact" ? sidebarStyles.active : ""}
+                                onClick={() => handleLegendClick("whykeepitreal")}
+                                className={activeSection === "whykeepitreal" ? sidebarStyles.active : ""}
                             >
-                                Impact en toekomst
+                                Waarom Keep It Real
                             </button>
                         </li>
                         <li>
@@ -174,6 +172,46 @@ const Sidebar: React.FC<SidebarProps> = ({ handleLegendClick, activeSection }) =
                                 className={activeSection === "podcast" ? sidebarStyles.active : ""}
                             >
                                 Beluister onze podcast
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("projects")}
+                                className={activeSection === "projects" ? sidebarStyles.active : ""}
+                            >
+                                Projecten uit de praktijk
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("impact")}
+                                className={activeSection === "impact" ? sidebarStyles.active : ""}
+                            >
+                                Impact die zichtbaar wordt
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("ourteam")}
+                                className={activeSection === "ourteam" ? sidebarStyles.active : ""}
+                            >
+                                Ons team
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("contact")}
+                                className={activeSection === "contact" ? sidebarStyles.active : ""}
+                            >
+                                Samen iets betekenen
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                onClick={() => handleLegendClick("partners")}
+                                className={activeSection === "partners" ? sidebarStyles.active : ""}
+                            >
+                                Onze partners
                             </button>
                         </li>
                     </ul>
@@ -267,7 +305,7 @@ const Sidebar: React.FC<SidebarProps> = ({ handleLegendClick, activeSection }) =
                     </p>
                 </div>
 
-                <div className={sidebarStyles.asidePartners}>
+                <div ref={mobilePartnersRef} className={sidebarStyles.asidePartners}>
                     <h2>Onze partners</h2>
                     <hr />
                     <div>

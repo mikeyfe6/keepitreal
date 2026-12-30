@@ -80,9 +80,10 @@ interface LayoutProps {
     children: React.ReactNode;
     handleLegendClick?: (sectionId: string) => void;
     activeSection?: string;
+    mobilePartnersRef?: React.RefObject<HTMLDivElement>;
 }
 
-const Layout: React.FC<LayoutProps> = ({ children, handleLegendClick, activeSection = "" }) => {
+const Layout: React.FC<LayoutProps> = ({ children, handleLegendClick, activeSection = "", mobilePartnersRef }) => {
     const { pathname } = useLocation();
 
     return (
@@ -95,7 +96,11 @@ const Layout: React.FC<LayoutProps> = ({ children, handleLegendClick, activeSect
                     <main>{children}</main>
 
                     {pathname === "/" && handleLegendClick && (
-                        <Sidebar handleLegendClick={handleLegendClick} activeSection={activeSection} />
+                        <Sidebar
+                            handleLegendClick={handleLegendClick}
+                            activeSection={activeSection}
+                            partnersRef={mobilePartnersRef}
+                        />
                     )}
                 </div>
 
